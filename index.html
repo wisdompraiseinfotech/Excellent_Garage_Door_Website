@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(pageTitle, content)">
+
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title th:text="${pageTitle}">Excellent Garage Door</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Outfit',sans-serif;
+    background:#f1f5f9;
+    color:#111827;
+    overflow-x:hidden;
+}
+
+/* =========================================
+                NAVBAR
+========================================= */
+
+.navbar{
+    width:100%;
+    background:
+    linear-gradient(90deg,#07142f,#00081d);
+    padding:16px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ffb400,#ff8c00);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    font-size:22px;
+    color:#000;
+    box-shadow:0 10px 20px rgba(255,180,0,0.25);
+}
+
+.logo h2{
+    color:#fff;
+    font-size:26px;
+    font-weight:600;
+}
+
+/* MENU */
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+/* LINKS */
+
+.menu a{
+    text-decoration:none;
+    color:#fff;
+    font-size:16px;
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
+    padding-bottom:6px;
+}
+
+/* HOVER */
+
+.menu a:hover{
+    color:#ffb400;
+}
+
+/* UNDERLINE */
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:#ffb400;
+    transition:0.3s;
+    border-radius:10px;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* CALL BUTTON */
+
+.call-btn{
+    background:linear-gradient(135deg,#ffb400,#ff9500);
+    color:#000 !important;
+    padding:12px 24px;
+    border-radius:12px;
+    font-weight:700 !important;
+    box-shadow:0 10px 25px rgba(255,180,0,0.25);
+}
+
+.call-btn::after{
+    display:none;
+}
+
+/* SESSION */
+
+.session{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#fff;
+    font-size:15px;
+}
+
+.session-box{
+    background:rgba(255,255,255,0.08);
+    padding:10px 18px;
+    border-radius:12px;
+    font-weight:600;
+    color:#ffb400;
+    min-width:80px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* PROFILE */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+}
+
+.profile-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ffb400,#ff9500);
+    color:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+/* HAMBURGER */
+
+.hamburger{
+    width:58px;
+    height:58px;
+    border-radius:14px;
+    border:2px solid rgba(255,255,255,0.25);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:28px;
+    height:3px;
+    background:#fff;
+    position:relative;
+    border-radius:10px;
+}
+
+.hamburger span::before,
+.hamburger span::after{
+    content:"";
+    position:absolute;
+    width:28px;
+    height:3px;
+    background:#fff;
+    border-radius:10px;
+    left:0;
+}
+
+.hamburger span::before{
+    top:-9px;
+}
+
+.hamburger span::after{
+    top:9px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    min-height:100vh;
+    background:url('images/garage1.jpg')
+    center center/cover no-repeat;
+    position:relative;
+}
+
+.overlay{
+    width:100%;
+    min-height:100vh;
+    background:rgba(0,0,0,0.65);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px;
+    color:white;
+}
+
+.overlay h1{
+    font-size:60px;
+    max-width:700px;
+    line-height:1.2;
+    font-weight:bold;
+}
+
+.overlay p{
+    margin:25px 0;
+    max-width:650px;
+    font-size:20px;
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.hero-buttons button{
+    padding:14px 30px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.primary-btn{
+    background:#f59e0b;
+    color:black;
+}
+
+.secondary-btn{
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.hero-buttons button:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    max-width:1300px;
+    margin:auto;
+    padding:80px 20px;
+    display:flex;
+    gap:30px;
+}
+
+.sidebar{
+    width:300px;
+    background:#020617;
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    height:fit-content;
+}
+
+.sidebar h2{
+    margin-bottom:30px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.menu-item{
+    padding:16px;
+    margin-bottom:15px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:17px;
+}
+
+.menu-item:hover{
+    background:#1e293b;
+}
+
+.active{
+    background:#f59e0b;
+    color:black;
+    font-weight:bold;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+    border:none;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.card p{
+    color:#64748b;
+    line-height:1.7;
+    font-size:16px;
+}
+
+.card button{
+    margin-top:20px;
+    background:#f59e0b;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* =========================================
+                FOOTER
+========================================= */
+
+.footer{
+    width:100%;
+    background:
+    linear-gradient(90deg,#07142f,#00081d);
+    padding:30px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.footer-logo{
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ffb400,#ff9500);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    color:#000;
+}
+
+.footer-text h3{
+    color:#fff;
+    margin-bottom:4px;
+}
+
+.footer-text p{
+    color:#94a3b8;
+}
+
+.footer-links{
+    display:flex;
+    gap:30px;
+}
+
+.footer-links a{
+    color:#fff;
+    text-decoration:none;
+    position:relative;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#ffb400;
+}
+
+.footer-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:0%;
+    height:2px;
+    background:#ffb400;
+    transition:0.3s;
+}
+
+.footer-links a:hover::after{
+    width:100%;
+}
+
+.footer-right{
+    text-align:right;
+    color:#94a3b8;
+    line-height:1.8;
+}
+
+/* =========================================
+                RESPONSIVE
+========================================= */
+
+@media(max-width:950px){
+
+    .hamburger{
+        display:flex;
+    }
+
+    .menu{
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#00081d;
+        flex-direction:column;
+        align-items:center;
+        padding:40px 20px;
+        gap:35px;
+        display:none;
+        border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    .menu.active{
+        display:flex;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .overlay{
+        padding:40px 25px;
+    }
+
+    .overlay h1{
+        font-size:40px;
+    }
+
+    .overlay p{
+        font-size:17px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        width:250px;
+    }
+
+    .dashboard{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .footer{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer-right{
+        text-align:center;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .navbar{
+        padding:16px 20px;
+    }
+
+    .logo h2{
+        font-size:18px;
+    }
+
+    .logo-box{
+        width:46px;
+        height:46px;
+        font-size:20px;
+    }
+
+    .hamburger{
+        width:56px;
+        height:56px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================================
+                NAVBAR
+========================================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-box">
+            EGD
+        </div>
+
+        <h2>
+            Excellent Garage Door
+        </h2>
+
+    </div>
+
+    <div class="hamburger" id="hamburger">
+
+        <span></span>
+
+    </div>
+
+    <div class="menu" id="menu">
+
+        <a href="index.html">Home</a>
+
+        <a href="Products.html">Products</a>
+
+        <a href="Find a Dealer.html">Find a Dealer</a>
+
+        <a href="#" class="call-btn">
+            Call Now
+        </a>
+
+        <div class="session">
+
+            <span>
+                Session:
+            </span>
+
+            <div class="session-box" id="sessionTimer">
+                25:00
+            </div>
+
+        </div>
+
+        <div class="profile">
+
+            <div class="profile-icon">
+                A
+            </div>
+
+            <span>
+                admin@excellentgd.com
+            </span>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+  <div class="overlay">
+
+    <h1>
+      Premium Garage Door Solutions for Modern Homes
+    </h1>
+
+    <p>
+      Professional installation, repair, and smart automation
+      services trusted by thousands of homeowners and dealers.
+    </p>
+
+    <div class="hero-buttons">
+
+      <button class="primary-btn">
+        Book Service
+      </button>
+
+      <button class="secondary-btn">
+        Explore Products
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="dashboard">
+
+  <aside class="sidebar">
+
+    <h2>Admin Panel</h2>
+
+    <div class="menu-item active">
+      Dealer Approvals
+    </div>
+
+    <div class="menu-item">
+      Approved Dealers
+    </div>
+
+    <div class="menu-item">
+      Products
+    </div>
+
+    <div class="menu-item">
+      Orders
+    </div>
+
+    <div class="menu-item">
+      Find Locations
+    </div>
+
+  </aside>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Dealer Approvals</h3>
+
+      <p>
+        Review and approve dealer applications quickly and efficiently.
+      </p>
+
+      <button>
+        Review Application
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Approved Dealers</h3>
+
+      <p>
+        Manage memberships, dealer tiers, and partner relationships.
+      </p>
+
+      <button>
+        Manage Dealers
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Products</h3>
+
+      <p>
+        Manage product catalog, pricing, images, and specifications.
+      </p>
+
+      <button>
+        Manage Products
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Orders</h3>
+
+      <p>
+        Track dealer orders, shipments, and delivery statuses.
+      </p>
+
+      <button>
+        Manage Orders
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Find Locations</h3>
+
+      <p>
+        Control dealer locations and service center information.
+      </p>
+
+      <button>
+        Manage Locations
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+                FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <div class="footer-logo">
+            EGD
+        </div>
+
+        <div class="footer-text">
+
+            <h3>
+                Excellent Garage Door
+            </h3>
+
+            <p>
+                Dealer Portal • Powered by OneDios
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="Products.html">Products</a>
+
+        <a href="Find a Dealer.html">Find a Dealer</a>
+
+        <a href="#">Call Support</a>
+
+    </div>
+
+    <div class="footer-right">
+
+        <p>
+            © 2026 Excellent Garage Door
+        </p>
+
+        <p>
+            Built for ExcellentGD dealer partners.
+        </p>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+const hamburger =
+document.getElementById("hamburger");
+
+const menu =
+document.getElementById("menu");
+
+hamburger.addEventListener("click",()=>{
+
+    menu.classList.toggle("active");
+
+});
+
+/* SESSION TIMER */
+
+let minutes = 25;
+let seconds = 0;
+
+const sessionTimer =
+document.getElementById("sessionTimer");
+
+function updateTimer(){
+
+    if(seconds === 0){
+
+        if(minutes === 0){
+
+            clearInterval(timer);
+
+            sessionTimer.innerHTML =
+            "Expired";
+
+            return;
+        }
+
+        minutes--;
+        seconds = 59;
+
+    }else{
+
+        seconds--;
+
+    }
+
+    let min =
+    minutes < 10 ? "0" + minutes : minutes;
+
+    let sec =
+    seconds < 10 ? "0" + seconds : seconds;
+
+    sessionTimer.innerHTML =
+    min + ":" + sec;
+
+}
+
+const timer =
+setInterval(updateTimer,1000);
+
+</script>
+
+</body>
+</html>
